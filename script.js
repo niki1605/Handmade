@@ -43,7 +43,7 @@ const products = [
         title: "Деревянная ложка для кухни",
         description: "(На фото изображен б/у товар в реальности он будет новый)Ручная работа из бука, идеально отполированная и безопасная для посуды. Не повреждает антипригарное покрытие и не впитывает запахи. Удобно лежит в руке.",
         price: 300,
-        image: "images/product3.jpg",
+        image: "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%B4%D0%B8%D0%BC%D1%8B/product3.jpg",
         category: "Для кухни",
         masterPhone: "+7 918 688-42-86",
        // whatsapp: true,
@@ -116,7 +116,7 @@ const products = [
    ,
     {
         id: 7,
-        title: "Кашпо из ротанга",
+        title: "Кашпо из искуственного ротанга",
         description: `Уют» — кашпо ручной работы, которые хочется трогать
 
 Авторские узоры, только натуральные материалы, никакого пластика.
@@ -124,8 +124,8 @@ const products = [
 
 Сделано в России. Семейное производство.`,
         price: 2000,
-        image: "images/кашпо1карточка.png",
-         images: ["images/кашпо1карточка.png", "images/кашпо_1_карточка_вид2.png", "images/кашпо1_вид_3.png"], // несколько изображений
+        image: "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BC%D0%BE%D0%B8/%D0%BA%D0%B0%D1%88%D0%BF%D0%BE1%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0.jfif",
+         images: ["https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BC%D0%BE%D0%B8/%D0%BA%D0%B0%D1%88%D0%BF%D0%BE1%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0.jfif", "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BC%D0%BE%D0%B8/%D0%BA%D0%B0%D1%88%D0%BF%D0%BE2%D0%B2%D0%B8%D0%B4.jfif", "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BC%D0%BE%D0%B8/%D0%BA%D0%B0%D1%88%D0%BF%D0%BE3%D0%B2%D0%B8%D0%B4.jfif","https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BC%D0%BE%D0%B8/%D0%BA%D0%B0%D1%88%D0%BF%D0%BE4%D0%B2%D0%B8%D0%B4.jfif"], // несколько изображений
         category: "Интерьер",
         masterPhone: "+7 918 695 40 61",
         //whatsapp: true,
@@ -134,7 +134,7 @@ const products = [
         details: {
            material: "Искуственный ротанг",
             dimensions: "27×37×37 см",
-            color: "Светлое дерево",
+            color: "Разные",
             weight: "800 г",
             features: ["Ручная работа", "Красивый узор"]
         }
@@ -151,7 +151,7 @@ const products = [
 🔗 Надежное крепление: Прочное металлическое кольцо (или карабин) гарантирует, что ваш любимый герой не потеряется.
 🎁 Идеальный подарок: Маленький, но приятный сюрприз для друга, коллеги или самого себя. Подходит для любого повода!`,
         price: 250,
-        image: "images/брелки.jpg",
+        image: "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D1%81%D0%B5%D1%80%D0%B5%D0%B6%D0%B8/%D0%B1%D1%80%D0%B5%D0%BB%D0%BA%D0%B8.jpg",
          //images: ["images/кашпо1карточка.png", "images/кашпо_1_карточка_вид2.png", "images/кашпо1_вид_3.png"], // несколько изображений
         category: "Аксессуары",
         masterPhone: "+7 918 074-41-97",
