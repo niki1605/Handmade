@@ -1,3 +1,5 @@
+import { getStock, setStock, canEditProduct, initSellerUI } from "./seller.js";
+
 // Данные о товарах (должны совпадать с данными в script.js)
 const products = [
     /*{
@@ -131,6 +133,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
+        ownerEmail: "nikitasemenihin1a@yandex.ru",
         details: {
            material: "Искуственный ротанг",
             dimensions: "27×37×37 см",
@@ -158,6 +161,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
+        ownerEmail: "nikitasemenihin1a@mail.ru",
         details: {
            material: "Ткань",
             dimensions: "небольшие",
@@ -173,17 +177,25 @@ let currentProduct = null;
 let currentImageIndex = 0;
 
 // Загрузка информации о товаре при загрузке страницы
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+
+
     const urlParams = new URLSearchParams(window.location.search);
     const productId = parseInt(urlParams.get('id'));
-    
     const product = products.find(p => p.id === productId);
-    
+
     if (product) {
         currentProduct = product;
         displayProductDetails(product);
         setupEventListeners(product);
         setupGallery(product);
+
+        await updateStockUI(product);
+
+        // Логин продавца — перерисовать статус
+        initSellerUI(async () => {
+            await updateStockUI(product);
+        });
     } else {
         document.querySelector('main').innerHTML = `
             <div class="error-message">
@@ -194,6 +206,56 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
 });
+
+// ===== Отображение статуса наличия на странице товара =====
+async function updateStockUI(product) {
+    const stock = await getStock(product.id);
+    // Берем email прямо из товара
+    const canEdit = canEditProduct(product.ownerEmail);
+
+    document.querySelectorAll('.stock-badge, .seller-stock-toggle').forEach(el => el.remove());
+
+    const infoBlock = document.querySelector('.product-info');
+    const orderBtn = document.getElementById('order-btn');
+
+    const badge = document.createElement('span');
+    badge.className = `stock-badge ${stock.inStock ? 'in-stock' : 'out-of-stock'}`;
+    badge.textContent = stock.inStock ? 'В наличии' : 'Нет в наличии';
+    infoBlock.insertBefore(badge, orderBtn);
+
+    if (!stock.inStock) {
+        orderBtn.disabled = true;
+        orderBtn.textContent = 'Нет в наличии';
+        orderBtn.style.opacity = '0.5';
+        orderBtn.style.cursor = 'not-allowed';
+    } else {
+        orderBtn.disabled = false;
+        orderBtn.textContent = 'Заказать';
+        orderBtn.style.opacity = '';
+        orderBtn.style.cursor = '';
+    }
+
+    if (canEdit) {
+        const toggle = document.createElement('label');
+        toggle.className = 'seller-stock-toggle stock-toggle';
+        toggle.style.marginTop = '10px';
+        toggle.innerHTML = `
+            <input type="checkbox" id="seller-stock-check" ${stock.inStock ? 'checked' : ''}>
+            Товар в наличии (изменить)
+        `;
+        infoBlock.insertBefore(toggle, orderBtn);
+
+        document.getElementById('seller-stock-check').addEventListener('change', async function() {
+            try {
+                await setStock(product.id, this.checked);
+                await updateStockUI(product);
+            } catch (e) {
+                alert('Ошибка сохранения: ' + e.message);
+                this.checked = !this.checked;
+            }
+        });
+    }
+}
 
 // Функция отображения детальной информации о товаре
 function displayProductDetails(product) {

@@ -1,3 +1,5 @@
+import { getStock, setStock, canEditProduct, initSellerUI } from "./seller.js";
+
 // Данные о товарах
 const products = [
    /*{
@@ -131,6 +133,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
+        ownerEmail: "nikitasemenihin1a@yandex.ru",
         details: {
            material: "Искуственный ротанг",
             dimensions: "27×37×37 см",
@@ -158,6 +161,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
+        ownerEmail: "nikitasemenihin1a@mail.ru",
         details: {
            material: "Ткань",
             dimensions: "небольшие",
@@ -169,9 +173,9 @@ const products = [
 ];
 
 // Загрузка товаров при загрузке страницы
-document.addEventListener('DOMContentLoaded', function() {
-    displayProducts(products);
-    
+document.addEventListener('DOMContentLoaded',async function() {
+    await displayProducts(products);
+
     // Настройка сортировки
     document.getElementById('sort').addEventListener('change', function() {
         sortProducts(this.value);
@@ -216,49 +220,86 @@ document.addEventListener('DOMContentLoaded', function() {
             filterProductsByCategory(category);
         });
     });
+
+ // Инициализация продавца — после логина перерисовать карточки
+    initSellerUI(async (loggedIn) => {
+        await displayProducts(products);
+    });
+
 });
 
 // Функция отображения товаров
-function displayProducts(productsArray) {
+async function displayProducts(productsArray) {
     const productsGrid = document.getElementById('products-grid');
     productsGrid.innerHTML = '';
-    
+
     if (productsArray.length === 0) {
         productsGrid.innerHTML = '<p class="no-products">Товары не найдены</p>';
         return;
     }
-    
-    productsArray.forEach(product => {
+
+    // Получаем только статус наличия (inStock)
+    const stocks = await Promise.all(productsArray.map(p => getStock(p.id)));
+
+    productsArray.forEach((product, i) => {
+        const { inStock } = stocks[i];
+        // Берем email прямо из объекта товара!
+        const canEdit = canEditProduct(product.ownerEmail); 
+
         const productCard = document.createElement('div');
-        productCard.className = 'product-card';
-        
+        productCard.className = 'product-card' + (inStock ? '' : ' out-of-stock');
+
+        const stockBadge = `<span class="stock-badge ${inStock ? 'in-stock' : 'out-of-stock'}">${inStock ? 'В наличии' : 'Нет в наличии'}</span>`;
+
+        const sellerControl = canEdit ? `
+            <label class="stock-toggle">
+                <input type="checkbox" data-id="${product.id}" ${inStock ? 'checked' : ''}>
+                В наличии
+            </label>
+        ` : '';
+
         productCard.innerHTML = `
             <div class="product-image">
                 <img src="${product.image}" alt="${product.title}">
             </div>
             <div class="product-info">
                 <h3 class="product-title">${product.title}</h3>
+                ${stockBadge}
+                ${sellerControl}
                 <p class="product-description">${product.description}</p>
                 <p class="product-price">${product.price} руб.</p>
                 <div class="product-buttons">
                     <a href="product.html?id=${product.id}" class="details-btn">Подробнее</a>
-                    <button class="order-btn" data-id="${product.id}">Заказать</button>
+                    <button class="order-btn" data-id="${product.id}" ${inStock ? '' : 'disabled style="opacity:.5;cursor:not-allowed"'}>
+                        ${inStock ? 'Заказать' : 'Нет в наличии'}
+                    </button>
                 </div>
             </div>
         `;
-        
         productsGrid.appendChild(productCard);
     });
-    
-    // Добавляем обработчики событий для кнопок заказа
-    document.querySelectorAll('.order-btn').forEach(button => {
+
+    // Обработчики
+    document.querySelectorAll('.order-btn[data-id]').forEach(button => {
         button.addEventListener('click', function() {
-            const productId = parseInt(this.getAttribute('data-id'));
-            openOrderModal(productId);
+            if (this.disabled) return;
+            openOrderModal(parseInt(this.getAttribute('data-id')));
+        });
+    });
+
+    document.querySelectorAll('.stock-toggle input').forEach(cb => {
+        cb.addEventListener('change', async function() {
+            const id = parseInt(this.getAttribute('data-id'));
+            try {
+                await setStock(id, this.checked);
+                await displayProducts(products);
+            } catch (e) {
+                alert('Ошибка сохранения: ' + e.message);
+                this.checked = !this.checked;
+            }
         });
     });
 }
-
 // Функция открытия модального окна заказа
 // Обновленная функция openOrderModal для script.js:
 function openOrderModal(productId) {

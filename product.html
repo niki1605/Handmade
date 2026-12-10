@@ -166,6 +166,38 @@
         </div>
     </footer>
 
-    <script src="product.js"></script>
+    <script type="module" src="product.js"></script>
+
+    <!-- Кнопка "Войти в режим продавца" -->
+<button id="seller-login-btn" class="seller-login-btn" title="Режим продавца">
+    👤 Войти в режим продавца
+</button>
+
+<!-- Модалка входа продавца -->
+<div id="seller-modal" class="modal">
+    <div class="modal-content seller-modal-content">
+        <span class="close-seller">&times;</span>
+        <h2>Вход для продавца</h2>
+        <div class="seller-form">
+            <label>
+                Логин
+                <input type="text" id="seller-login" placeholder="Логин" autocomplete="username">
+            </label>
+            <label>
+                Пароль
+                <input type="password" id="seller-password" placeholder="Пароль" autocomplete="current-password">
+            </label>
+            <p id="seller-error" class="seller-error"></p>
+            <button id="seller-submit" class="order-btn large">Войти</button>
+            
+            <!-- ДОБАВЛЕННЫЙ ТЕКСТ -->
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #666; text-align: center;">
+                Хотите стать продавцом?<br>
+                Напишите нам в поддержку: <strong>zetxplayadm@mail.ru</strong>
+            </p>
+            
+        </div>
+    </div>
+</div>
 </body>
 </html>
