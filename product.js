@@ -43,7 +43,7 @@ const products = [
         title: "Деревянная ложка для кухни",
         description: "(На фото изображен б/у товар в реальности он будет новый)Ручная работа из бука, идеально отполированная и безопасная для посуды. Не повреждает антипригарное покрытие и не впитывает запахи. Удобно лежит в руке.",
         price: 300,
-        image: "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%BB%D0%BE%D0%B6%D0%BA%D0%B8/product3.jpg",
+        image: "https://forstore.hb.ru-msk.vkcloud-storage.ru/%D0%B4%D0%B8%D0%BC%D1%8B/product3.jpg",
         category: "Для кухни",
         masterPhone: "+7 918 688-42-86",
        // whatsapp: true,
