@@ -161,7 +161,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
-        ownerEmail: "nikitasemenihin1a@mail.ru",
+        ownerEmail: "sergvatut.12.92@gmail.com",
         details: {
            material: "Ткань",
             dimensions: "небольшие",
