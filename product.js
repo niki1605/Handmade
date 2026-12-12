@@ -133,7 +133,7 @@ const products = [
         //whatsapp: true,
         telegram: true,
         max: true,
-        ownerEmail: "nikitasemenihin1a@yandex.ru",
+        ownerEmail: "sergvatut.12.92@gmail.com",
         details: {
            material: "Искуственный ротанг",
             dimensions: "27×37×37 см",
