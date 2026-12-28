@@ -50,6 +50,7 @@ const products = [
         masterPhone: "+7 918 688-42-86",
        // whatsapp: true,
         telegram: true,
+        ownerEmail: "nikitasemenihin1a@yandex.ru",
         details: {
             material: "Массив бука",
             dimensions: "28×5×3 см",
